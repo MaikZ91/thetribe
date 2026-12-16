@@ -452,6 +452,12 @@ function STADT() { return _stadt; }
     // nur bei Besuch ueber eine Anzeige (fbclid im Link), einmal pro Seitenaufruf, ohne Cookie.
     var fbclid = null, lead = false, t0 = Date.now();
     try { fbclid = new URLSearchParams(location.search).get('fbclid'); } catch (e) {}
+    // Instagram haengt auch an Klicks auf den Profil-Link eine fbclid an. Profil-Besucher sind keine
+    // Anzeigen-Besucher und werden darum nicht an Meta gemeldet (16.12.2026).
+    try {
+      var q = new URLSearchParams(location.search);
+      if (q.get('quelle') || q.get('utm_content') === 'link_in_bio' || q.get('utm_medium') === 'bio') fbclid = null;
+    } catch (e) {}
     function reportLead() {
       if (!fbclid || lead) return; lead = true;
       try {
