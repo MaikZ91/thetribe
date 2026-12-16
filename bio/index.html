@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>THE TRIBE</title>
+<script>
+  /* Kurzer Profil-Link fuer Instagram (16.12.2026): markiert den Besuch als Profil-Besuch und leitet weiter.
+     Parameter von Instagram (z. B. fbclid) wandern mit; quelle=profil sorgt dafuer, dass nichts an Meta gemeldet wird. */
+  var p = new URLSearchParams(location.search);
+  p.set('quelle', 'profil'); p.set('utm_source', 'instagram'); p.set('utm_medium', 'bio'); p.set('utm_campaign', 'profil');
+  location.replace('../?' + p.toString() + location.hash);
+</script>
+</head><body style="background:#000"><noscript><a href="../?quelle=profil" style="color:#fff">Weiter zu THE TRIBE</a></noscript></body></html>
