@@ -141,6 +141,15 @@
     background:transparent;color:rgba(248,245,238,.6);border-radius:999px;padding:4px 9px;cursor:pointer;
     font-family:var(--fs);font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
   .brand .cities button.on{background:#f8f5ee;color:#000;border-color:#f8f5ee}
+  /* Stadt aus der Anzeige (?stadt=): kein Schalter, nur der Stadtname wie auf der alten Münster-Seite (18.12.2026) */
+  .brand .ort{display:none;margin-left:8px;font-family:var(--fs);font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:rgba(248,245,238,.75)}
+  .stadt-fest .brand .ort{display:inline}
+  .stadt-fest .brand .cities{display:none}
+  /* Letzte Story-Seite: was nach dem Beitreten passiert */
+  .ablauf{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:8px;font-size:15px;line-height:1.35;color:rgba(248,245,238,.92)}
+  .ablauf li{display:flex;gap:10px;align-items:baseline}
+  .ablauf b{flex:none;width:22px;height:22px;border-radius:50%;display:inline-grid;place-items:center;font-size:12px;background:var(--coral);color:#000}
+  .ablauf em{font-style:normal;color:#fff;font-weight:600}
   
   .wahl{position:fixed;inset:0;z-index:9998;display:none;align-items:flex-end;justify-content:center;
     background:rgba(0,0,0,.72);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
@@ -186,7 +195,7 @@
   posthog.register({landing_variant:'v9-story-duo'});}catch(e){}
 </script>
 
-<div class="brand"><b>the</b><i>tribe</i>.<span class="cities" role="group" aria-label="Stadt wählen"><button type="button" data-city="bielefeld">Bielefeld</button><button type="button" data-city="muenster">Münster</button></span></div>
+<div class="brand"><b>the</b><i>tribe</i>.<span class="ort stadtname"></span><span class="cities" role="group" aria-label="Stadt wählen"><button type="button" data-city="bielefeld">Bielefeld</button><button type="button" data-city="muenster">Münster</button></span></div>
 <a class="cta-top" data-join="oben" href="#stadt-waehlen" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M17.6 6.31a7.94 7.94 0 0 0-5.6-2.31C7.58 4 4 7.58 4 12c0 1.42.37 2.81 1.07 4.03L4 20l4.07-1.05A7.94 7.94 0 0 0 12 19.94c4.42 0 8-3.58 8-8 0-2.13-.84-4.16-2.4-5.63ZM12 18.5c-1.27 0-2.51-.34-3.6-.99l-.26-.15-2.42.63.65-2.36-.17-.27A6.5 6.5 0 1 1 12 18.5Z"/></svg> Beitreten</a>
 <div id="bars" aria-hidden="true"></div>
 
@@ -220,7 +229,7 @@ function STADT() { return _stadt; }
   try {
     var p = new URLSearchParams(location.search);
     var pre = ALIAS[(p.get('stadt') || p.get('city') || '').toLowerCase().trim()];
-    if (pre) { _stadt = pre; document.addEventListener('DOMContentLoaded', function () { setStadt(pre); }); }
+    if (pre) { _stadt = pre; document.documentElement.classList.add('stadt-fest'); document.addEventListener('DOMContentLoaded', function () { setStadt(pre); }); }
   } catch (e) {}
   document.querySelectorAll('[data-city]').forEach(function (b) {
     b.addEventListener('click', function (e) { e.stopPropagation(); setStadt(b.getAttribute('data-city'), 'schalter'); });
@@ -305,11 +314,16 @@ function STADT() { return _stadt; }
       <img src="https://maikz91.github.io/the-tribe-bot/assets/maik.webp" alt=""><img src="https://maikz91.github.io/the-tribe-bot/assets/lena.webp" alt=""><img src="https://maikz91.github.io/the-tribe-bot/assets/patrick.webp" alt=""><img src="https://maikz91.github.io/the-tribe-bot/assets/anna.webp" alt="">
       <span>Schon <b>250</b> ziehen zusammen los.</span>
     </div>
+    <ol class="ablauf">
+      <li><b>1</b><span><em>Gruppe beitreten</em> – kostenlos, per WhatsApp</span></li>
+      <li><b>2</b><span><em>Kurz Hallo sagen</em> – wer du bist, worauf du Lust hast</span></li>
+      <li><b>3</b><span><em>Freitag 20 Uhr mitkommen</em> – Treffpunkt steht in der Gruppe</span></li>
+    </ol>
     <a class="cta" id="join" data-join="panel-3"
        href="#stadt-waehlen"
        target="_blank" rel="noopener">
       <svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor" aria-hidden="true"><path d="M17.6 6.31a7.94 7.94 0 0 0-5.6-2.31C7.58 4 4 7.58 4 12c0 1.42.37 2.81 1.07 4.03L4 20l4.07-1.05A7.94 7.94 0 0 0 12 19.94c4.42 0 8-3.58 8-8 0-2.13-.84-4.16-2.4-5.63ZM12 18.5c-1.27 0-2.51-.34-3.6-.99l-.26-.15-2.42.63.65-2.36-.17-.27A6.5 6.5 0 1 1 12 18.5Z"/></svg>
-      In WhatsApp beitreten
+      Jetzt in die WhatsApp-Gruppe
     </a>
     <p class="fine"><i>✓</i> kostenlos &nbsp; <i>✓</i> jederzeit wieder raus &nbsp; <i>✓</i> kein Zwang</p>
   </section>
@@ -488,6 +502,6 @@ function STADT() { return _stadt; }
   show(0);
 })();
 </script>
-<script src="https://maikz91.github.io/the-tribe-bot/tribe-intro.js?v=7" data-seite="v9-story-duo" defer></script>
+<script src="https://maikz91.github.io/the-tribe-bot/tribe-intro.js?v=8" data-seite="v9-story-duo" defer></script>
 </body>
 </html>
