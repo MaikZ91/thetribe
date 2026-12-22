@@ -7,3 +7,5 @@
 - Messgröße: `tribe_intro_join` pro Besuch, dazu `tribe_intro_open`.
 
 Stand 22.12.2026 abends: `?ab=freitag` = Original vom 21.12. (alle drei Videos ws-collage / ws-mix / ws-jungs, unverändert lassen). `?ab=immer` = ein Film über alle drei Storys (`film1–3.mp4`, gebaut mit `tools/film.py`). Vergleich zählt ab 23.12.2026.
+
+Schwaches Netz (22.12.2026): je Story liegt ein 1–5-KB-Bild direkt im HTML (`.vor`), darüber `film*-mini.webp`, darüber der Film. Schriften blockieren den Aufbau nicht mehr, Story 1 ist ohne Skript sichtbar. Gilt für beide Fassungen, Aussehen nach dem Laden unverändert.
