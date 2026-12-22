@@ -380,14 +380,14 @@ function STADT() { return _stadt; }
   <section class="panel p3" data-dur="0" aria-label="Panel 3 von 3">
     <!-- Polaroid der beiden, dann dieselben zwei als Video, zum Schluss die Sesselrunde.
          Laeuft wie Panel 2 nur einmal durch und bleibt auf dem letzten Polaroid stehen. -->
-    <!-- Bildfolge neue Fassung (Maik, 22.12.2026). data-ort: Münster-Fotos nie unter "Bielefeld" zeigen.
+    <!-- Bildfolge neue Fassung (Maik, 22.12.2026). Fuer beide Staedte dieselben Fotos (Maik, 22.12.2026).
          data-src wird erst geladen, wenn Panel 2 laeuft. -->
     <div class="foto folge v-i" id="folge" aria-hidden="true">
-      <img data-src="altstadt.webp" data-ort="muenster" alt="" style="object-position:50% 42%">
+      <img data-src="altstadt.webp" alt="" style="object-position:50% 42%">
       <img data-src="gruppe.webp" alt="" class="an">
-      <img data-src="rooftop-vier.webp" data-ort="bielefeld" alt="" style="object-position:50% 62%">
-      <img data-src="aperitif.webp" data-ort="muenster" alt="" style="object-position:50% 45%">
-      <img data-src="tafel.webp" data-ort="bielefeld" alt="" style="object-position:78% 40%">
+      <img data-src="rooftop-vier.webp" alt="" style="object-position:50% 62%">
+      <img data-src="aperitif.webp" alt="" style="object-position:50% 45%">
+      <img data-src="tafel.webp" alt="" style="object-position:78% 40%">
     </div>
     <video class="bg v-f" muted playsinline preload="none" poster="https://maikz91.github.io/the-tribe-bot/assets/story/ws-jungs.webp" aria-hidden="true">
       <source src="https://maikz91.github.io/the-tribe-bot/assets/story/ws-jungs.mp4" type="video/mp4"></video>
@@ -438,15 +438,14 @@ function STADT() { return _stadt; }
     return i;
   });
 
-  // Bildfolge auf Panel 3: wechselt alle 2,6 s, nur Fotos, die zur Stadt passen.
+  // Bildfolge auf Panel 3: wechselt alle 2,6 s, fuer beide Staedte gleich.
   var folge = TRIBE_AB === 'immer' ? Array.prototype.slice.call(document.querySelectorAll('#folge img')) : [];
   var folgeTmr = 0;
-  function passt(im) { var o = im.dataset.ort; return !o || !STADT() || o === STADT(); }
-  function folgeLaden() { folge.forEach(function (im) { if (passt(im) && !im.src) im.src = im.dataset.src; }); }
+  function folgeLaden() { folge.forEach(function (im) { if (!im.src) im.src = im.dataset.src; }); }
   function folgeZeigen(im) { folge.forEach(function (x) { x.classList.toggle('an', x === im); }); }
   function folgeStart() {
     clearInterval(folgeTmr); folgeLaden();
-    var l = folge.filter(passt); if (!l.length) return;
+    var l = folge; if (!l.length) return;
     var k = 0; folgeZeigen(l[0]);
     if (reduce) return;
     folgeTmr = setInterval(function () {
@@ -455,10 +454,6 @@ function STADT() { return _stadt; }
       k = (k + 1) % l.length; folgeZeigen(nx);
     }, 2600);
   }
-  document.querySelectorAll('[data-city]').forEach(function (b) {
-    b.addEventListener('click', function () { if (cur === n - 1) folgeStart(); });
-  });
-
   function dur(i) { return parseInt(panels[i].getAttribute('data-dur'), 10) || 0; }
 
   function loop(ts) {
