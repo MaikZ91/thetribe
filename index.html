@@ -127,7 +127,7 @@
   }
 
   @media(prefers-reduced-motion:reduce){
-    .panel.live video.bg:not(.dreh){animation:none}
+    .panel.live video.bg:not(.mix){animation:none}
     .panel.live .msg{animation:none;opacity:1;transform:none}
   }
   @media(min-width:760px){
@@ -163,9 +163,9 @@
   .panel.live .foto img{animation:ken 5s ease-out both}
   .ab-immer .panel.p3 .veil{background:linear-gradient(180deg,rgba(36,29,24,.62) 0%,rgba(36,29,24,.05) 20%,rgba(36,29,24,.12) 38%,#241d18 63%)}
   .panel.p2 .foto{height:46%}
-  .panel video.bg.dreh{height:46%;object-position:50% 24%;animation:none}
-  .panel.live video.bg.dreh{animation:drehweg .45s ease 2s both}
-  @keyframes drehweg{from{opacity:1}to{opacity:0}}
+  .panel video.bg.mix{height:46%;object-position:50% 28%} /* Gesichter ueber dem Text */
+  .panel.live video.bg.mix{animation:mixweg .45s ease 5.1s both}
+  @keyframes mixweg{from{opacity:1}to{opacity:0}}
   .ab-immer .p2 .eyebrow,.ab-immer .p2 h2{text-shadow:0 1px 10px rgba(20,14,10,.85)}
   .ab-immer .p2 .eyebrow{color:#fff}
   .panel.p2 .foto img{object-position:62% 50%}
@@ -178,6 +178,7 @@
   @media(max-height:700px){
     .ab-immer .p2 .eyebrow,.ab-immer .p3 .faces{display:none}
     .ab-immer .p2 h2{font-size:32px}
+    .panel video.bg.mix{object-position:50% 34%}
     .ab-immer .p2 .wann{margin-top:12px;gap:4px;font-size:14px}
     .ab-immer .p2 .chat{margin-top:12px;gap:8px}
     .ab-immer .p2 .bub{padding:7px 11px;font-size:13px}
@@ -344,9 +345,9 @@ function STADT() { return _stadt; }
   <section class="panel p2" data-dur="5500" aria-label="Panel 2 von 3">
     <!-- Drei Szenen hintereinander, schnelle Schnitte, laeuft bewusst nur einmal durch -->
     <div class="foto v-i" aria-hidden="true"><img src="rooftop.webp" alt=""></div>
-    <!-- Sie dreht sich in die Kamera (Anfang von ws-mix), danach Ueberblendung auf das Rooftop-Foto -->
-    <video class="bg v-i dreh" muted playsinline preload="none" poster="dreh.webp" aria-hidden="true">
-      <source src="dreh.mp4" type="video/mp4"></video>
+    <!-- Ganzes Video wie in der alten Fassung, am Ende Ueberblendung auf das Rooftop-Foto (Maik, 22.12.2026) -->
+    <video class="bg v-i mix" muted playsinline preload="none" poster="https://maikz91.github.io/the-tribe-bot/assets/story/ws-mix.webp" aria-hidden="true">
+      <source src="https://maikz91.github.io/the-tribe-bot/assets/story/ws-mix.mp4" type="video/mp4"></video>
     <video class="bg v-f" muted playsinline preload="none" poster="https://maikz91.github.io/the-tribe-bot/assets/story/ws-mix.webp" aria-hidden="true">
       <source src="https://maikz91.github.io/the-tribe-bot/assets/story/ws-mix.mp4" type="video/mp4"></video>
     <div class="veil"></div>
@@ -413,6 +414,8 @@ function STADT() { return _stadt; }
 (function () {
   var deck = document.getElementById('deck');
   deck.querySelectorAll(TRIBE_AB === 'immer' ? 'video.v-f' : 'video.v-i').forEach(function (v) { v.remove(); });
+  // Neue Fassung: Video laeuft ganz durch (5,3 s), danach noch 1,7 s Rooftop-Foto
+  if (TRIBE_AB === 'immer') deck.querySelector('.p2').dataset.dur = '7200';
   var panels = Array.prototype.slice.call(deck.querySelectorAll('.panel'));
   var bars = document.getElementById('bars');
   var hint = document.getElementById('hint');
