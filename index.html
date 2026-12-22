@@ -10,7 +10,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=Inter:wght@400;500;600;700&display=swap">
-<link rel="preload" as="image" href="collage.webp" fetchpriority="high">
 
 <style>
   :root{
@@ -127,7 +126,7 @@
   }
 
   @media(prefers-reduced-motion:reduce){
-    .panel.live video.bg:not(.mix){animation:none}
+    .panel.live video.bg{animation:none}
     .panel.live .msg{animation:none;opacity:1;transform:none}
   }
   @media(min-width:760px){
@@ -156,8 +155,6 @@
   .panel .foto{position:absolute;top:0;left:0;right:0;height:66%;z-index:-2;overflow:hidden}
   .panel .foto img{width:100%;height:100%;object-fit:cover;object-position:28% 30%}
   .panel .foto.voll{height:100%}
-  .panel .foto.folge img{position:absolute;inset:0;opacity:0;transition:opacity .7s ease;animation:none}
-  .panel .foto.folge img.an{opacity:1}
   .foto.voll ~ .veil{background:linear-gradient(180deg,rgba(36,29,24,.5) 0%,rgba(36,29,24,.12) 24%,rgba(36,29,24,.6) 50%,rgba(36,29,24,.95) 82%)}
   .foto.voll ~ .eyebrow,.foto.voll ~ h1,.foto.voll ~ .sub{text-shadow:0 1px 10px rgba(20,14,10,.8)}
   .foto.voll ~ .eyebrow{color:#fff}
@@ -165,9 +162,10 @@
   .panel.live .foto img{animation:ken 5s ease-out both}
   .ab-immer .panel.p3 .veil{background:linear-gradient(180deg,rgba(36,29,24,.62) 0%,rgba(36,29,24,.05) 20%,rgba(36,29,24,.12) 38%,#241d18 63%)}
   .panel.p2 .foto{height:46%}
-  .panel video.bg.mix{height:46%;object-position:50% 28%} /* Gesichter ueber dem Text */
-  .panel.live video.bg.mix{animation:mixweg .45s ease 5.1s both}
-  @keyframes mixweg{from{opacity:1}to{opacity:0}}
+  .panel video.film,.panel img.film{animation:none!important}
+  .panel .f2{height:46%!important}
+  .panel .f3{height:66%!important}
+  .panel img.film{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;z-index:-2}
   .ab-immer .p2 .eyebrow,.ab-immer .p2 h2{text-shadow:0 1px 10px rgba(20,14,10,.85)}
   .ab-immer .p2 .eyebrow{color:#fff}
   .panel.p2 .foto img{object-position:62% 50%}
@@ -180,7 +178,7 @@
   @media(max-height:700px){
     .ab-immer .p2 .eyebrow,.ab-immer .p3 .faces{display:none}
     .ab-immer .p2 h2{font-size:32px}
-    .panel video.bg.mix{object-position:50% 34%}
+    .panel .f3{height:58%!important}
     .ab-immer .p2 .wann{margin-top:12px;gap:4px;font-size:14px}
     .ab-immer .p2 .chat{margin-top:12px;gap:8px}
     .ab-immer .p2 .bub{padding:7px 11px;font-size:13px}
@@ -322,7 +320,9 @@ function STADT() { return _stadt; }
   <section class="panel" data-dur="2500" aria-label="Panel 1 von 3">
     <!-- 22.12.2026: festes Bild statt ws-collage.mp4. Das Video begann fast schwarz und blendete die Fotos
          erst ueber rund 4 s ein - bei 2,5 s sah man nie die volle Collage, es wirkte wie nicht geladen. -->
-    <div class="foto voll" aria-hidden="true"><img src="collage.webp" alt="" fetchpriority="high"></div>
+    <!-- Neue Fassung: EIN Film ueber alle drei Storys (Maik, 22.12.2026), schnelle Schnitte ~0,45 s: film1 -> film2 -> film3 -->
+    <video class="bg film f1 v-i" data-anim="film1-anim.webp" muted playsinline loop preload="auto" poster="film1.webp" aria-hidden="true"><source src="film1.mp4" type="video/mp4"></video>
+    <div class="foto voll v-f" aria-hidden="true"><img src="collage.webp" alt=""></div>
     <div class="veil"></div>
     <p class="eyebrow v-f">Freitagabend in <b class="stadtname">Bielefeld &amp; Münster</b></p>
     <p class="eyebrow v-i">Ausgehen in <b class="stadtname">Bielefeld &amp; Münster</b></p>
@@ -346,10 +346,7 @@ function STADT() { return _stadt; }
   <!-- 5,5 s, damit der Zusammenschnitt (5,47 s) ganz durchlaeuft, bevor umgeblendet wird -->
   <section class="panel p2" data-dur="5500" aria-label="Panel 2 von 3">
     <!-- Drei Szenen hintereinander, schnelle Schnitte, laeuft bewusst nur einmal durch -->
-    <div class="foto v-i" aria-hidden="true"><img src="rooftop.webp" alt=""></div>
-    <!-- Ganzes Video wie in der alten Fassung, am Ende Ueberblendung auf das Rooftop-Foto (Maik, 22.12.2026) -->
-    <video class="bg v-i mix" muted playsinline preload="none" poster="https://maikz91.github.io/the-tribe-bot/assets/story/ws-mix.webp" aria-hidden="true">
-      <source src="https://maikz91.github.io/the-tribe-bot/assets/story/ws-mix.mp4" type="video/mp4"></video>
+    <video class="bg film f2 v-i" data-anim="film2-anim.webp" muted playsinline loop preload="none" poster="film2.webp" aria-hidden="true"><source src="film2.mp4" type="video/mp4"></video>
     <video class="bg v-f" muted playsinline preload="none" poster="https://maikz91.github.io/the-tribe-bot/assets/story/ws-mix.webp" aria-hidden="true">
       <source src="https://maikz91.github.io/the-tribe-bot/assets/story/ws-mix.mp4" type="video/mp4"></video>
     <div class="veil"></div>
@@ -380,15 +377,7 @@ function STADT() { return _stadt; }
   <section class="panel p3" data-dur="0" aria-label="Panel 3 von 3">
     <!-- Polaroid der beiden, dann dieselben zwei als Video, zum Schluss die Sesselrunde.
          Laeuft wie Panel 2 nur einmal durch und bleibt auf dem letzten Polaroid stehen. -->
-    <!-- Bildfolge neue Fassung (Maik, 22.12.2026). Fuer beide Staedte dieselben Fotos (Maik, 22.12.2026).
-         data-src wird erst geladen, wenn Panel 2 laeuft. -->
-    <div class="foto folge v-i" id="folge" aria-hidden="true">
-      <img data-src="altstadt.webp" alt="" style="object-position:50% 42%">
-      <img data-src="gruppe.webp" alt="" class="an">
-      <img data-src="rooftop-vier.webp" alt="" style="object-position:50% 62%">
-      <img data-src="aperitif.webp" alt="" style="object-position:50% 45%">
-      <img data-src="tafel.webp" alt="" style="object-position:78% 40%">
-    </div>
+    <video class="bg film f3 v-i" data-anim="film3-anim.webp" muted playsinline loop preload="none" poster="film3.webp" aria-hidden="true"><source src="film3.mp4" type="video/mp4"></video>
     <video class="bg v-f" muted playsinline preload="none" poster="https://maikz91.github.io/the-tribe-bot/assets/story/ws-jungs.webp" aria-hidden="true">
       <source src="https://maikz91.github.io/the-tribe-bot/assets/story/ws-jungs.mp4" type="video/mp4"></video>
     <div class="veil"></div>
@@ -424,8 +413,6 @@ function STADT() { return _stadt; }
 (function () {
   var deck = document.getElementById('deck');
   deck.querySelectorAll(TRIBE_AB === 'immer' ? 'video.v-f' : 'video.v-i').forEach(function (v) { v.remove(); });
-  // Neue Fassung: Video laeuft ganz durch (5,3 s), danach noch 1,7 s Rooftop-Foto
-  if (TRIBE_AB === 'immer') deck.querySelector('.p2').dataset.dur = '7200';
   var panels = Array.prototype.slice.call(deck.querySelectorAll('.panel'));
   var bars = document.getElementById('bars');
   var hint = document.getElementById('hint');
@@ -438,22 +425,13 @@ function STADT() { return _stadt; }
     return i;
   });
 
-  // Bildfolge auf Panel 3: wechselt alle 2,6 s, fuer beide Staedte gleich.
-  var folge = TRIBE_AB === 'immer' ? Array.prototype.slice.call(document.querySelectorAll('#folge img')) : [];
-  var folgeTmr = 0;
-  function folgeLaden() { folge.forEach(function (im) { if (!im.src) im.src = im.dataset.src; }); }
-  function folgeZeigen(im) { folge.forEach(function (x) { x.classList.toggle('an', x === im); }); }
-  function folgeStart() {
-    clearInterval(folgeTmr); folgeLaden();
-    var l = folge; if (!l.length) return;
-    var k = 0; folgeZeigen(l[0]);
-    if (reduce) return;
-    folgeTmr = setInterval(function () {
-      var nx = l[(k + 1) % l.length];
-      if (!nx.complete || !nx.naturalWidth) return;   // noch nicht geladen: altes Bild stehen lassen
-      k = (k + 1) % l.length; folgeZeigen(nx);
-    }, 2600);
+  // iPhone im Stromsparmodus startet keine Videos: dann laeuft derselbe Film als animiertes Bild.
+  function ersatz(v, e) {
+    if (!e || e.name !== 'NotAllowedError' || !v.dataset.anim || !v.parentNode) return;
+    var im = new Image(); im.alt = ''; im.className = v.className.replace('bg ', ''); im.src = v.dataset.anim;
+    v.parentNode.replaceChild(im, v);
   }
+
   function dur(i) { return parseInt(panels[i].getAttribute('data-dur'), 10) || 0; }
 
   function loop(ts) {
@@ -481,7 +459,7 @@ function STADT() { return _stadt; }
       p.classList.toggle('live', k === i);
       var v = p.querySelector('video.bg');
       if (!v) return;
-      if (k === i) { try { v.currentTime = 0; var pp = v.play(); if (pp && pp.catch) pp.catch(function(){}); } catch (e) {} }
+      if (k === i) { try { v.currentTime = 0; var pp = v.play(); if (pp && pp.catch) pp.catch(function (e) { ersatz(v, e); }); } catch (e) {} }
       else { try { v.pause(); } catch (e) {} }
     });
 
@@ -494,9 +472,6 @@ function STADT() { return _stadt; }
     if (nx && nx.preload === 'none') nx.preload = 'auto';
     segs.forEach(function (s, k) { s.style.width = k < i ? '100%' : (k === i ? '0%' : '0%'); });
     if (hint) hint.style.display = i === n - 1 ? 'none' : '';
-
-    if (i === n - 2) folgeLaden();
-    if (i === n - 1) folgeStart(); else clearInterval(folgeTmr);
 
     if (i > maxSeen) maxSeen = i;
     try {
