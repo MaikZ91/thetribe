@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#241d18">
-<meta name="description" content="Weekend Starter: jeden Freitag ab 20 Uhr ziehen wir in Bielefeld und Münster zusammen los. Kein Verein, keine App — tritt der WhatsApp-Community bei und komm einfach dazu.">
+<meta name="description" content="Bock rauszugehen, aber keiner hat Zeit? In Bielefeld und Münster ziehen wir zusammen los. Kein Verein, keine Anmeldung — tritt der WhatsApp-Community bei und komm mit, wann du willst.">
 <title>THE TRIBE — Bielefeld &amp; Münster</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23241d18'/><text x='16' y='22' font-family='Georgia' font-size='16' fill='%23fa9585' text-anchor='middle' font-style='italic'>t</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -151,6 +151,32 @@
   .ablauf b{flex:none;width:22px;height:22px;border-radius:50%;display:inline-grid;place-items:center;font-size:12px;background:var(--coral);color:#000}
   .ablauf em{font-style:normal;color:#fff;font-weight:600}
   
+  /* A/B-Test: nur die zugeteilte Fassung zeigen */
+  .ab-freitag .v-i,.ab-immer .v-f{display:none!important}
+  .panel .foto{position:absolute;top:0;left:0;right:0;height:66%;z-index:-2;overflow:hidden}
+  .panel .foto img{width:100%;height:100%;object-fit:cover;object-position:28% 30%}
+  .panel.live .foto img{animation:ken 5s ease-out both}
+  .ab-immer .panel.p3 .veil{background:linear-gradient(180deg,rgba(36,29,24,.62) 0%,rgba(36,29,24,.05) 20%,rgba(36,29,24,.12) 38%,#241d18 63%)}
+  .wann{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:7px;font-size:15px;line-height:1.35;color:rgba(248,245,238,.92)}
+  .wann b{color:var(--coral);font-weight:600}
+  .ab-immer .p2 .chat{margin-top:18px}
+  @media(prefers-reduced-motion:reduce){.panel.live .foto img{animation:none}}
+  /* Kurze Displays (v. a. Instagram-Browser): Platz schaffen, Gesichter frei halten */
+  @media(max-height:700px){
+    .ab-immer .p2 .eyebrow,.ab-immer .p3 .faces{display:none}
+    .ab-immer .p2 h2{font-size:32px}
+    .ab-immer .p2 .wann{margin-top:12px;gap:4px;font-size:14px}
+    .ab-immer .p2 .chat{margin-top:12px;gap:8px}
+    .ab-immer .p2 .bub{padding:7px 11px;font-size:13px}
+    .ab-immer .p2 .cta.sm{margin-top:14px}
+    .ab-immer .p3 h2{font-size:34px}
+    .ab-immer .p3 .sub{margin-top:12px}
+    .ab-immer .p3 .cta{margin-top:18px}
+    .ab-immer .p3 .foto{height:58%}
+    .ab-immer .p3 .foto img{object-position:28% 45%}
+    .ab-immer .panel.p3 .veil{background:linear-gradient(180deg,rgba(36,29,24,.62) 0%,rgba(36,29,24,.05) 20%,rgba(36,29,24,.12) 32%,#241d18 56%)}
+  }
+
   .wahl{position:fixed;inset:0;z-index:9998;display:none;align-items:flex-end;justify-content:center;
     background:rgba(0,0,0,.72);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
   .wahl.open{display:flex}
@@ -162,6 +188,24 @@
   .wahl-box button{min-height:52px;border:0;border-radius:999px;background:#fff;color:#000;font:700 16px Inter,sans-serif;cursor:pointer}
   .wahl-box .x{background:transparent;color:rgba(255,255,255,.6);min-height:40px;font-weight:500}
 </style>
+<script>
+/* A/B-Test (22.12.2026, Maik: "man kann ja immer mitkommen, nicht nur Freitag"): 50/50, bleibt pro Geraet.
+   freitag = bisherige Fassung (v9-story-duo), immer = "Komm mit, wann du willst." (v10-immer).
+   Erzwingen zum Ansehen: ?ab=immer / ?ab=freitag. Texte beider Fassungen stehen im HTML, .v-f / .v-i. */
+(function () {
+  var ok = function (x) { return x === 'immer' || x === 'freitag'; }, v = null, q = null;
+  try { q = new URLSearchParams(location.search).get('ab'); } catch (e) {}
+  if (ok(q)) v = q;
+  else {
+    try { v = localStorage.getItem('tribe_ab1'); } catch (e) {}
+    if (!ok(v)) v = Math.random() < .5 ? 'immer' : 'freitag';
+    try { localStorage.setItem('tribe_ab1', v); } catch (e) {}
+  }
+  window.TRIBE_AB = v;
+  window.TRIBE_LV = v === 'immer' ? 'v10-immer' : 'v9-story-duo';
+  document.documentElement.classList.add('ab-' + v);
+})();
+</script>
 <script>
 (function () {
   var d = document.documentElement;
@@ -192,7 +236,7 @@
   try{posthog.init('phc_ktsJAdQbuZh9PbsdX7RxZdTWZjEgkZLHAyB7kzb9eG6t',{
     api_host:'https://eu.i.posthog.com',person_profiles:'always',capture_pageview:true,
     capture_pageleave:true,autocapture:true,enable_heatmaps:true,rageclick:true});
-  posthog.register({landing_variant:'v9-story-duo'});}catch(e){}
+  posthog.register({landing_variant:TRIBE_LV,ab:TRIBE_AB});}catch(e){}
 </script>
 
 <div class="brand"><b>the</b><i>tribe</i>.<span class="ort stadtname"></span><span class="cities" role="group" aria-label="Stadt wählen"><button type="button" data-city="bielefeld">Bielefeld</button><button type="button" data-city="muenster">Münster</button></span></div>
@@ -224,7 +268,7 @@ function STADT() { return _stadt; }
     });
     document.querySelectorAll('a[data-join]').forEach(function (a) { a.href = STADTE[k].wa; });
     document.querySelectorAll('.stadtname').forEach(function (e) { e.textContent = STADTE[k].name; });
-    try { posthog.register({ stadt: k }); if (quelle) posthog.capture('stadt_gewaehlt', { stadt: k, quelle: quelle, landing_variant: 'v9-story-duo' }); } catch (e) {}
+    try { posthog.register({ stadt: k }); if (quelle) posthog.capture('stadt_gewaehlt', { stadt: k, quelle: quelle, landing_variant: TRIBE_LV }); } catch (e) {}
   }
   try {
     var p = new URLSearchParams(location.search);
@@ -263,9 +307,12 @@ function STADT() { return _stadt; }
     <video class="bg" muted loop playsinline preload="auto" poster="https://maikz91.github.io/the-tribe-bot/assets/story/ws-collage.webp" aria-hidden="true">
       <source src="https://maikz91.github.io/the-tribe-bot/assets/story/ws-collage.mp4" type="video/mp4"></video>
     <div class="veil"></div>
-    <p class="eyebrow">Freitagabend in <b class="stadtname">Bielefeld &amp; Münster</b></p>
-    <h1>Alle sind<br>unterwegs.<br><em>Nur du nicht?</em></h1>
-    <p class="sub">Neu in der Stadt, Freunde weggezogen, oder einfach keine Lust,
+    <p class="eyebrow v-f">Freitagabend in <b class="stadtname">Bielefeld &amp; Münster</b></p>
+    <p class="eyebrow v-i">Ausgehen in <b class="stadtname">Bielefeld &amp; Münster</b></p>
+    <h1 class="v-f">Alle sind<br>unterwegs.<br><em>Nur du nicht?</em></h1>
+    <h1 class="v-i">Bock<br>rauszugehen,<br><em>aber keiner hat&nbsp;Zeit?</em></h1>
+    <p class="sub v-i">Bei uns findest du Leute, die mitkommen.</p>
+    <p class="sub v-f">Neu in der Stadt, Freunde weggezogen, oder einfach keine Lust,
       schon wieder allein loszuziehen.</p>
     <!-- Panel 1 sehen 100 %, Panel 3 nur 31 % - dort passierten aber zwei Drittel
          der Klicks. Deshalb bekommt Panel 1 dieselben Beweise und denselben
@@ -280,14 +327,21 @@ function STADT() { return _stadt; }
 
   <!-- 2 — was es ist, und die Hemmung -->
   <!-- 5,5 s, damit der Zusammenschnitt (5,47 s) ganz durchlaeuft, bevor umgeblendet wird -->
-  <section class="panel" data-dur="5500" aria-label="Panel 2 von 3">
+  <section class="panel p2" data-dur="5500" aria-label="Panel 2 von 3">
     <!-- Drei Szenen hintereinander, schnelle Schnitte, laeuft bewusst nur einmal durch -->
     <video class="bg" muted playsinline preload="none" poster="https://maikz91.github.io/the-tribe-bot/assets/story/ws-mix.webp" aria-hidden="true">
       <source src="https://maikz91.github.io/the-tribe-bot/assets/story/ws-mix.mp4" type="video/mp4"></video>
     <div class="veil"></div>
-    <p class="eyebrow">Weekend&nbsp;Starter · <b>Freitag 20&nbsp;Uhr</b></p>
-    <h2>Wir ziehen<br><em>zusammen los.</em></h2>
-    <p class="sub">Kein Verein, keine Anmeldung, kein Ticket. Du kommst einfach dazu.</p>
+    <p class="eyebrow v-f">Weekend&nbsp;Starter · <b>Freitag 20&nbsp;Uhr</b></p>
+    <h2 class="v-f">Wir ziehen<br><em>zusammen los.</em></h2>
+    <p class="sub v-f">Kein Verein, keine Anmeldung, kein Ticket. Du kommst einfach dazu.</p>
+    <p class="eyebrow v-i">Nicht nur am <b>Wochenende</b></p>
+    <h2 class="v-i">Bei uns geht<br><em>immer wer mit.</em></h2>
+    <ul class="wann v-i">
+      <li><b>Spontan</b> – auf ein Bier, wenn dir danach ist</li>
+      <li><b>Freitags</b> – Weekend Starter</li>
+      <li><b>Sonntags</b> – Coffee Walk</li>
+    </ul>
     <div class="chat">
       <div class="msg">
         <img src="https://maikz91.github.io/the-tribe-bot/assets/anna.webp" alt="">
@@ -302,19 +356,22 @@ function STADT() { return _stadt; }
   </section>
 
   <!-- 3 — beitreten -->
-  <section class="panel" data-dur="0" aria-label="Panel 3 von 3">
+  <section class="panel p3" data-dur="0" aria-label="Panel 3 von 3">
     <!-- Polaroid der beiden, dann dieselben zwei als Video, zum Schluss die Sesselrunde.
          Laeuft wie Panel 2 nur einmal durch und bleibt auf dem letzten Polaroid stehen. -->
-    <video class="bg" muted playsinline preload="none" poster="https://maikz91.github.io/the-tribe-bot/assets/story/ws-jungs.webp" aria-hidden="true">
+    <div class="foto v-i" aria-hidden="true"><img src="gruppe.webp" alt=""></div>
+    <video class="bg v-f" muted playsinline preload="none" poster="https://maikz91.github.io/the-tribe-bot/assets/story/ws-jungs.webp" aria-hidden="true">
       <source src="https://maikz91.github.io/the-tribe-bot/assets/story/ws-jungs.mp4" type="video/mp4"></video>
     <div class="veil"></div>
-    <p class="eyebrow">Deine Leute warten schon</p>
-    <h2>Komm<br><em>Freitag mit.</em></h2>
+    <p class="eyebrow v-f">Deine Leute warten schon</p>
+    <h2 class="v-f">Komm<br><em>Freitag mit.</em></h2>
+    <h2 class="v-i">Komm mit,<br><em>wann du willst.</em></h2>
+    <p class="sub v-i">Tritt bei und lies erstmal nur mit. Wenn was passt, kommst du dazu.</p>
     <div class="faces">
       <img src="https://maikz91.github.io/the-tribe-bot/assets/maik.webp" alt=""><img src="https://maikz91.github.io/the-tribe-bot/assets/lena.webp" alt=""><img src="https://maikz91.github.io/the-tribe-bot/assets/patrick.webp" alt=""><img src="https://maikz91.github.io/the-tribe-bot/assets/anna.webp" alt="">
       <span>Schon <b>350</b> ziehen zusammen los.</span>
     </div>
-    <ol class="ablauf">
+    <ol class="ablauf v-f">
       <li><b>1</b><span><em>Gruppe beitreten</em> – kostenlos, per WhatsApp</span></li>
       <li><b>2</b><span><em>Kurz Hallo sagen</em> – wer du bist, worauf du Lust hast</span></li>
       <li><b>3</b><span><em>Freitag 20 Uhr mitkommen</em> – Treffpunkt steht in der Gruppe</span></li>
@@ -323,7 +380,7 @@ function STADT() { return _stadt; }
        href="#stadt-waehlen"
        target="_blank" rel="noopener">
       <svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor" aria-hidden="true"><path d="M17.6 6.31a7.94 7.94 0 0 0-5.6-2.31C7.58 4 4 7.58 4 12c0 1.42.37 2.81 1.07 4.03L4 20l4.07-1.05A7.94 7.94 0 0 0 12 19.94c4.42 0 8-3.58 8-8 0-2.13-.84-4.16-2.4-5.63ZM12 18.5c-1.27 0-2.51-.34-3.6-.99l-.26-.15-2.42.63.65-2.36-.17-.27A6.5 6.5 0 1 1 12 18.5Z"/></svg>
-      Jetzt in die WhatsApp-Gruppe
+      <span class="v-f">Jetzt in die WhatsApp-Gruppe</span><span class="v-i">Kostenlos reinschauen</span>
     </a>
     <p class="fine"><i>✓</i> kostenlos &nbsp; <i>✓</i> jederzeit wieder raus &nbsp; <i>✓</i> kein Zwang</p>
   </section>
@@ -337,6 +394,7 @@ function STADT() { return _stadt; }
 <script>
 (function () {
   var deck = document.getElementById('deck');
+  if (TRIBE_AB === 'immer') deck.querySelectorAll('video.v-f').forEach(function (v) { v.remove(); });
   var panels = Array.prototype.slice.call(deck.querySelectorAll('.panel'));
   var bars = document.getElementById('bars');
   var hint = document.getElementById('hint');
@@ -393,7 +451,7 @@ function STADT() { return _stadt; }
     if (i > maxSeen) maxSeen = i;
     try {
       posthog.capture('story_panel_view', { panel_index: i, panel_total: n,
-        landing_variant: 'v9-story-duo', stadt: STADT() || 'offen' });
+        landing_variant: TRIBE_LV, stadt: STADT() || 'offen' });
       posthog.register({ max_panel_reached: maxSeen,
         max_panel_pct: Math.round(maxSeen / (n - 1) * 100) });
     } catch (e) {}
@@ -492,7 +550,7 @@ function STADT() { return _stadt; }
         try {
           posthog.capture('whatsapp_cta_click', {
             cta_location: a.getAttribute('data-join'),
-            landing_variant: 'v9-story-duo', stadt: STADT() || 'offen',
+            landing_variant: TRIBE_LV, stadt: STADT() || 'offen',
             panels_seen: maxSeen + 1 });
         } catch (e) {}
       });
@@ -502,6 +560,9 @@ function STADT() { return _stadt; }
   show(0);
 })();
 </script>
-<script src="https://maikz91.github.io/the-tribe-bot/tribe-intro.js?v=8" data-seite="v9-story-duo" defer></script>
+<script>
+/* Begruessungs-Chat mit der zugeteilten Fassung laden, damit seine Events dem A/B-Test zugeordnet sind. */
+document.write('<script src="https://maikz91.github.io/the-tribe-bot/tribe-intro.js?v=8" data-seite="' + TRIBE_LV + '" defer><\/script>');
+</script>
 </body>
 </html>
