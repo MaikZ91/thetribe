@@ -127,7 +127,7 @@
   }
 
   @media(prefers-reduced-motion:reduce){
-    .panel.live video.bg{animation:none}
+    .panel.live video.bg:not(.dreh){animation:none}
     .panel.live .msg{animation:none;opacity:1;transform:none}
   }
   @media(min-width:760px){
@@ -163,6 +163,9 @@
   .panel.live .foto img{animation:ken 5s ease-out both}
   .ab-immer .panel.p3 .veil{background:linear-gradient(180deg,rgba(36,29,24,.62) 0%,rgba(36,29,24,.05) 20%,rgba(36,29,24,.12) 38%,#241d18 63%)}
   .panel.p2 .foto{height:46%}
+  .panel video.bg.dreh{height:46%;object-position:50% 24%;animation:none}
+  .panel.live video.bg.dreh{animation:drehweg .45s ease 2s both}
+  @keyframes drehweg{from{opacity:1}to{opacity:0}}
   .ab-immer .p2 .eyebrow,.ab-immer .p2 h2{text-shadow:0 1px 10px rgba(20,14,10,.85)}
   .ab-immer .p2 .eyebrow{color:#fff}
   .panel.p2 .foto img{object-position:62% 50%}
@@ -341,6 +344,9 @@ function STADT() { return _stadt; }
   <section class="panel p2" data-dur="5500" aria-label="Panel 2 von 3">
     <!-- Drei Szenen hintereinander, schnelle Schnitte, laeuft bewusst nur einmal durch -->
     <div class="foto v-i" aria-hidden="true"><img src="rooftop.webp" alt=""></div>
+    <!-- Sie dreht sich in die Kamera (Anfang von ws-mix), danach Ueberblendung auf das Rooftop-Foto -->
+    <video class="bg v-i dreh" muted playsinline preload="none" poster="dreh.webp" aria-hidden="true">
+      <source src="dreh.mp4" type="video/mp4"></video>
     <video class="bg v-f" muted playsinline preload="none" poster="https://maikz91.github.io/the-tribe-bot/assets/story/ws-mix.webp" aria-hidden="true">
       <source src="https://maikz91.github.io/the-tribe-bot/assets/story/ws-mix.mp4" type="video/mp4"></video>
     <div class="veil"></div>
@@ -406,7 +412,7 @@ function STADT() { return _stadt; }
 <script>
 (function () {
   var deck = document.getElementById('deck');
-  if (TRIBE_AB === 'immer') deck.querySelectorAll('video.v-f').forEach(function (v) { v.remove(); });
+  deck.querySelectorAll(TRIBE_AB === 'immer' ? 'video.v-f' : 'video.v-i').forEach(function (v) { v.remove(); });
   var panels = Array.prototype.slice.call(deck.querySelectorAll('.panel'));
   var bars = document.getElementById('bars');
   var hint = document.getElementById('hint');
