@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=Inter:wght@400;500;600;700&display=swap">
-<link rel="preload" as="image" href="https://maikz91.github.io/the-tribe-bot/assets/story/ws-collage.webp" fetchpriority="high">
+<link rel="preload" as="image" href="collage.webp" fetchpriority="high">
 
 <style>
   :root{
@@ -155,6 +155,11 @@
   .ab-freitag .v-i,.ab-immer .v-f{display:none!important}
   .panel .foto{position:absolute;top:0;left:0;right:0;height:66%;z-index:-2;overflow:hidden}
   .panel .foto img{width:100%;height:100%;object-fit:cover;object-position:28% 30%}
+  .panel .foto.voll{height:100%}
+  .foto.voll ~ .veil{background:linear-gradient(180deg,rgba(36,29,24,.5) 0%,rgba(36,29,24,.12) 24%,rgba(36,29,24,.6) 50%,rgba(36,29,24,.95) 82%)}
+  .foto.voll ~ .eyebrow,.foto.voll ~ h1,.foto.voll ~ .sub{text-shadow:0 1px 10px rgba(20,14,10,.8)}
+  .foto.voll ~ .eyebrow{color:#fff}
+  .panel .foto.voll img{object-position:50% 0}
   .panel.live .foto img{animation:ken 5s ease-out both}
   .ab-immer .panel.p3 .veil{background:linear-gradient(180deg,rgba(36,29,24,.62) 0%,rgba(36,29,24,.05) 20%,rgba(36,29,24,.12) 38%,#241d18 63%)}
   .panel.p2 .foto{height:46%}
@@ -309,8 +314,9 @@ function STADT() { return _stadt; }
        bekommen, laengeres Verweilen bringt hier also nichts. Panel 3 dagegen
        konvertiert bei 10,9 % - kuerzer heisst schneller dorthin. -->
   <section class="panel" data-dur="2500" aria-label="Panel 1 von 3">
-    <video class="bg" muted loop playsinline preload="auto" poster="https://maikz91.github.io/the-tribe-bot/assets/story/ws-collage.webp" aria-hidden="true">
-      <source src="https://maikz91.github.io/the-tribe-bot/assets/story/ws-collage.mp4" type="video/mp4"></video>
+    <!-- 22.12.2026: festes Bild statt ws-collage.mp4. Das Video begann fast schwarz und blendete die Fotos
+         erst ueber rund 4 s ein - bei 2,5 s sah man nie die volle Collage, es wirkte wie nicht geladen. -->
+    <div class="foto voll" aria-hidden="true"><img src="collage.webp" alt="" fetchpriority="high"></div>
     <div class="veil"></div>
     <p class="eyebrow v-f">Freitagabend in <b class="stadtname">Bielefeld &amp; Münster</b></p>
     <p class="eyebrow v-i">Ausgehen in <b class="stadtname">Bielefeld &amp; Münster</b></p>
