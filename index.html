@@ -152,28 +152,17 @@
   
   /* A/B-Test: nur die zugeteilte Fassung zeigen */
   .ab-freitag .v-i,.ab-immer .v-f{display:none!important}
-  .panel .foto{position:absolute;top:0;left:0;right:0;height:66%;z-index:-2;overflow:hidden}
-  .panel .foto img{width:100%;height:100%;object-fit:cover;object-position:28% 30%}
-  .panel .foto.voll{height:100%}
-  .foto.voll ~ .veil{background:linear-gradient(180deg,rgba(36,29,24,.5) 0%,rgba(36,29,24,.12) 24%,rgba(36,29,24,.6) 50%,rgba(36,29,24,.95) 82%)}
-  .foto.voll ~ .eyebrow,.foto.voll ~ h1,.foto.voll ~ .sub{text-shadow:0 1px 10px rgba(20,14,10,.8)}
-  .foto.voll ~ .eyebrow{color:#fff}
-  .panel .foto.voll img{object-position:50% 0}
-  .panel.live .foto img{animation:ken 5s ease-out both}
   .ab-immer .panel.p3 .veil{background:linear-gradient(180deg,rgba(36,29,24,.62) 0%,rgba(36,29,24,.05) 20%,rgba(36,29,24,.12) 38%,#241d18 63%)}
-  .panel.p2 .foto{height:46%}
   .panel video.film,.panel img.film{animation:none!important}
   .panel .f2{height:46%!important}
   .panel .f3{height:66%!important}
   .panel img.film{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;z-index:-2}
   .ab-immer .p2 .eyebrow,.ab-immer .p2 h2{text-shadow:0 1px 10px rgba(20,14,10,.85)}
   .ab-immer .p2 .eyebrow{color:#fff}
-  .panel.p2 .foto img{object-position:62% 50%}
   .ab-immer .panel.p2 .veil{background:linear-gradient(180deg,rgba(36,29,24,.6) 0%,rgba(36,29,24,.05) 14%,rgba(36,29,24,.1) 26%,#241d18 45%)}
   .wann{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:7px;font-size:15px;line-height:1.35;color:rgba(248,245,238,.92)}
   .wann b{color:var(--coral);font-weight:600}
   .ab-immer .p2 .chat{margin-top:18px}
-  @media(prefers-reduced-motion:reduce){.panel.live .foto img{animation:none}}
   /* Kurze Displays (v. a. Instagram-Browser): Platz schaffen, Gesichter frei halten */
   @media(max-height:700px){
     .ab-immer .p2 .eyebrow,.ab-immer .p3 .faces{display:none}
@@ -186,8 +175,6 @@
     .ab-immer .p3 h2{font-size:34px}
     .ab-immer .p3 .sub{margin-top:12px}
     .ab-immer .p3 .cta{margin-top:18px}
-    .ab-immer .p3 .foto{height:58%}
-    .ab-immer .p3 .foto img:not([style]){object-position:28% 45%}
     .ab-immer .panel.p3 .veil{background:linear-gradient(180deg,rgba(36,29,24,.62) 0%,rgba(36,29,24,.05) 20%,rgba(36,29,24,.12) 32%,#241d18 56%)}
   }
 
@@ -218,6 +205,8 @@
   window.TRIBE_AB = v;
   window.TRIBE_LV = v === 'immer' ? 'v10-immer' : 'v9-story-duo';
   document.documentElement.classList.add('ab-' + v);
+  var pl = document.createElement('link'); pl.rel = 'preload'; pl.as = 'image'; pl.fetchPriority = 'high';
+  pl.href = v === 'immer' ? 'film1.webp' : 'https://maikz91.github.io/the-tribe-bot/assets/story/ws-collage.webp'; document.head.appendChild(pl);
 })();
 </script>
 <script>
@@ -318,11 +307,12 @@ function STADT() { return _stadt; }
        bekommen, laengeres Verweilen bringt hier also nichts. Panel 3 dagegen
        konvertiert bei 10,9 % - kuerzer heisst schneller dorthin. -->
   <section class="panel" data-dur="2500" aria-label="Panel 1 von 3">
-    <!-- 22.12.2026: festes Bild statt ws-collage.mp4. Das Video begann fast schwarz und blendete die Fotos
-         erst ueber rund 4 s ein - bei 2,5 s sah man nie die volle Collage, es wirkte wie nicht geladen. -->
     <!-- Neue Fassung: EIN Film ueber alle drei Storys (Maik, 22.12.2026), schnelle Schnitte ~0,45 s: film1 -> film2 -> film3 -->
     <video class="bg film f1 v-i" data-anim="film1-anim.webp" muted playsinline loop preload="auto" poster="film1.webp" aria-hidden="true"><source src="film1.mp4" type="video/mp4"></video>
-    <div class="foto voll v-f" aria-hidden="true"><img src="collage.webp" alt=""></div>
+    <video class="bg v-f" muted loop playsinline preload="auto" poster="https://maikz91.github.io/the-tribe-bot/assets/story/ws-collage.webp" aria-hidden="true">
+      <source src="https://maikz91.github.io/the-tribe-bot/assets/story/ws-collage.mp4" type="video/mp4"></video>
+    <script>/* Video der anderen Fassung sofort entfernen, damit es nicht mitlaedt */
+    document.querySelectorAll(TRIBE_AB === 'immer' ? 'video.v-f' : 'video.v-i').forEach(function (v) { v.remove(); });</script>
     <div class="veil"></div>
     <p class="eyebrow v-f">Freitagabend in <b class="stadtname">Bielefeld &amp; Münster</b></p>
     <p class="eyebrow v-i">Ausgehen in <b class="stadtname">Bielefeld &amp; Münster</b></p>
