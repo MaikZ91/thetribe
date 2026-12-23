@@ -9,3 +9,8 @@
 Stand 22.12.2026 abends: `?ab=freitag` = Original vom 21.12. (alle drei Videos ws-collage / ws-mix / ws-jungs, unverändert lassen). `?ab=immer` = ein Film über alle drei Storys (`film1–3.mp4`, gebaut mit `tools/film.py`). Vergleich zählt ab 23.12.2026.
 
 Schwaches Netz (22.12.2026): je Story liegt ein 1–5-KB-Bild direkt im HTML (`.vor`), darüber `film*-mini.webp`, darüber der Film. Schriften blockieren den Aufbau nicht mehr, Story 1 ist ohne Skript sichtbar. Gilt für beide Fassungen, Aussehen nach dem Laden unverändert.
+
+## Direkter Beitritt ohne Zwischenfenster (Maik, 23.12.2026, live 19:57 Uhr)
+Der Knopf öffnet in beiden Fassungen (`immer` und `freitag`) sofort WhatsApp; Maiks Begrüßung steht als Sprechblase auf Bildschirm 3, die Vorstellungs-Vorlage hinter „Hilfe beim Vorstellen?“.
+Auswertung: Der Test „immer gegen freitag“ zählt ab hier neu, nur Events mit PostHog-Eigenschaft `beitritt_weg = direkt`. Messgröße ist `whatsapp_cta_click` je Anzeigen-Besuch. `tribe_intro_open` heißt jetzt nur noch „Hilfe geöffnet“.
+Vergleich vorher (16.12. bis 23.12., nur Anzeigen): 83 Besuche, 17 Fenster geöffnet, 11 Beitritts-Klicks (13 %).
