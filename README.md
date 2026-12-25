@@ -14,3 +14,7 @@ Schwaches Netz (22.12.2026): je Story liegt ein 1–5-KB-Bild direkt im HTML (`.
 Der Knopf öffnet in beiden Fassungen (`immer` und `freitag`) sofort WhatsApp; Maiks Begrüßung steht als Sprechblase auf Bildschirm 3, die Vorstellungs-Vorlage hinter „Hilfe beim Vorstellen?“.
 Auswertung: Der Test „immer gegen freitag“ zählt ab hier neu, nur Events mit PostHog-Eigenschaft `beitritt_weg = direkt`. Messgröße ist `whatsapp_cta_click` je Anzeigen-Besuch. `tribe_intro_open` heißt jetzt nur noch „Hilfe geöffnet“.
 Vergleich vorher (16.12. bis 23.12., nur Anzeigen): 83 Besuche, 17 Fenster geöffnet, 11 Beitritts-Klicks (13 %).
+
+## Chat vor WhatsApp zurück (Maik, 25.12.2026)
+Der Knopf öffnet in beiden Fassungen wieder zuerst Maiks Begrüßungs-Chat, dort führt der Knopf in die Gruppe (Stand wie bis 23.12.2026, 19:57 Uhr). Grund: Mit direktem Beitritt kam vom 23. bis 25.12. bei 16 Anzeigen-Besuchern kein Beitritts-Klick, vorher waren es 11 bei 83.
+Auswertung ab hier: PostHog-Eigenschaft `beitritt_weg = chat`. Messgröße bleibt `whatsapp_cta_click` je Anzeigen-Besuch.

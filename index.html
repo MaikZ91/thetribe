@@ -78,10 +78,6 @@
   .cta.sm{margin-top:20px;padding:13px 20px;font-size:15px;align-self:flex-start}
   .fine{margin-top:13px;font-size:12.5px;color:rgba(248,245,238,.55)}
   .fine i{font-style:normal;color:var(--coral)}
-  .gruss{margin-top:18px;display:flex;align-items:flex-start;gap:10px}
-  .gruss img{flex:none;width:38px;height:38px;border-radius:50%;object-fit:cover;border:1.5px solid rgba(255,255,255,.7)}
-  .hilfe{position:relative;z-index:5;align-self:flex-start;min-height:40px;margin:2px 0 -8px;padding:0;border:0;background:none;
-    color:rgba(248,245,238,.8);font:500 13.5px Inter,system-ui,sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 
   /* Fortschrittsbalken oben, wie man es aus Stories kennt */
   #bars{position:absolute;top:calc(12px + env(safe-area-inset-top));left:16px;right:16px;
@@ -173,9 +169,7 @@
   .ab-immer .p2 .chat{margin-top:18px}
   /* Kurze Displays (v. a. Instagram-Browser): Platz schaffen, Gesichter frei halten */
   @media(max-height:700px){
-    .ab-immer .p2 .eyebrow,.p3 .fine,.p3 .eyebrow{display:none}
-    .p3 .gruss{margin-top:14px}.p3 .bub{padding:8px 11px;font-size:13.2px}
-    .ab-freitag .p3 h2{font-size:34px}.ab-freitag .p3 .ablauf{margin-top:14px;gap:6px;font-size:14px}.ab-freitag .p3 .cta{margin-top:18px}
+    .ab-immer .p2 .eyebrow,.ab-immer .p3 .faces{display:none}
     .ab-immer .p2 h2{font-size:32px}
     .panel .f3{height:58%!important}
     .ab-immer .p2 .wann{margin-top:12px;gap:4px;font-size:14px}
@@ -249,7 +243,7 @@
   try{posthog.init('phc_ktsJAdQbuZh9PbsdX7RxZdTWZjEgkZLHAyB7kzb9eG6t',{
     api_host:'https://eu.i.posthog.com',person_profiles:'always',capture_pageview:true,
     capture_pageleave:true,autocapture:true,enable_heatmaps:true,rageclick:true});
-  posthog.register({landing_variant:TRIBE_LV,ab:TRIBE_AB,beitritt_weg:'direkt'});}catch(e){}
+  posthog.register({landing_variant:TRIBE_LV,ab:TRIBE_AB,beitritt_weg:'chat'});}catch(e){}
 </script>
 
 <div class="brand"><b>the</b><i>tribe</i>.<span class="ort stadtname"></span><span class="cities" role="group" aria-label="Stadt wählen"><button type="button" data-city="bielefeld">Bielefeld</button><button type="button" data-city="muenster">Münster</button></span></div>
@@ -404,24 +398,22 @@ if (STADT()) { document.querySelectorAll('a[data-join]').forEach(function (a) { 
     <h2 class="v-f">Komm<br><em>Freitag mit.</em></h2>
     <h2 class="v-i">Komm mit,<br><em>wann du willst.</em></h2>
     <p class="sub v-i">Tritt bei und lies erstmal nur mit. Wenn was passt, kommst du dazu.</p>
-    <!-- Begruessung statt Fenster vor WhatsApp (Maik, 23.12.2026): ein Tipp fuehrt direkt in die Gruppe. -->
-    <div class="gruss">
-      <img src="https://maikz91.github.io/the-tribe-bot/assets/maik-avatar.webp" alt="">
-      <div class="bub"><span class="nm">Maik · Gründer</span>Hey, komm rein und sag kurz Hallo: wer du bist und worauf du Lust hast 🙂</div>
+    <div class="faces">
+      <img src="https://maikz91.github.io/the-tribe-bot/assets/maik.webp" alt=""><img src="https://maikz91.github.io/the-tribe-bot/assets/lena.webp" alt=""><img src="https://maikz91.github.io/the-tribe-bot/assets/patrick.webp" alt=""><img src="https://maikz91.github.io/the-tribe-bot/assets/anna.webp" alt="">
+      <span>Schon <b>350</b> ziehen zusammen los.</span>
     </div>
     <ol class="ablauf v-f">
-      <li><b>1</b><span><em>Gruppe beitreten</em> – kostenlos</span></li>
-      <li><b>2</b><span><em>Kurz Hallo sagen</em></span></li>
+      <li><b>1</b><span><em>Gruppe beitreten</em> – kostenlos, per WhatsApp</span></li>
+      <li><b>2</b><span><em>Kurz Hallo sagen</em> – wer du bist, worauf du Lust hast</span></li>
       <li><b>3</b><span><em>Freitag 20 Uhr mitkommen</em> – Treffpunkt steht in der Gruppe</span></li>
     </ol>
     <a class="cta" id="join" data-join="panel-3"
        href="#stadt-waehlen"
        target="_blank" rel="noopener">
       <svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor" aria-hidden="true"><path d="M17.6 6.31a7.94 7.94 0 0 0-5.6-2.31C7.58 4 4 7.58 4 12c0 1.42.37 2.81 1.07 4.03L4 20l4.07-1.05A7.94 7.94 0 0 0 12 19.94c4.42 0 8-3.58 8-8 0-2.13-.84-4.16-2.4-5.63ZM12 18.5c-1.27 0-2.51-.34-3.6-.99l-.26-.15-2.42.63.65-2.36-.17-.27A6.5 6.5 0 1 1 12 18.5Z"/></svg>
-      In die WhatsApp-Gruppe
+      <span class="v-f">Jetzt in die WhatsApp-Gruppe</span><span class="v-i">Kostenlos reinschauen</span>
     </a>
     <p class="fine"><i>✓</i> kostenlos &nbsp; <i>✓</i> jederzeit wieder raus &nbsp; <i>✓</i> kein Zwang</p>
-    <button type="button" class="hilfe" data-vorstellen>Hilfe beim Vorstellen?</button>
   </section>
 
 </main>
@@ -618,7 +610,7 @@ if (STADT()) { document.querySelectorAll('a[data-join]').forEach(function (a) { 
 </script>
 <script>
 /* Begruessungs-Chat mit der zugeteilten Fassung laden, damit seine Events dem A/B-Test zugeordnet sind. */
-document.write('<script src="https://maikz91.github.io/the-tribe-bot/tribe-intro.js?v=9" data-direkt="1" data-seite="' + TRIBE_LV + '" defer><\/script>');
+document.write('<script src="https://maikz91.github.io/the-tribe-bot/tribe-intro.js?v=9" data-seite="' + TRIBE_LV + '" defer><\/script>');
 </script>
 </body>
 </html>
